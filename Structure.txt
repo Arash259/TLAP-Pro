@@ -1,0 +1,169 @@
+TLAP_repro/
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── environment.yaml
+├── Makefile
+├── config/
+│   ├── global_config.yaml
+│   ├── potentials.yaml
+│   ├── dft_settings.yaml
+│   └── mc_md_params.yaml
+├── 00_setup/
+│   ├── install_all.sh
+│   ├── install_lammps.sh
+│   ├── install_pymoo.sh
+│   ├── get_potentials.py
+│   ├── setup_windows.bat
+│   ├── check_environment.py
+│   └── templates/
+│       ├── submit_slurm.sh
+│       └── submit_pbs.sh
+├── 01_DFT_MACE_validation/
+│   ├── README.md
+│   ├── dft/
+│   │   ├── INCAR
+│   │   ├── KPOINTS
+│   │   ├── POTCAR
+│   │   ├── run_vasp.py
+│   │   ├── parse_vasp.py
+│   │   └── dft_data/
+│   │       ├── config_0001/ ...
+│   │       └── config_8200/
+│   ├── mace_training/
+│   │   ├── train_mace.py
+│   │   ├── active_learning.py
+│   │   ├── mace_config.yaml
+│   │   └── models/
+│   │       ├── mace_final.model
+│   │       └── chgnet_final.pth
+│   └── parity_plots/
+│       ├── plot_parity.py
+│       └── figures/
+│           └── ED1_parity.pdf
+├── 02_GB_CoCrNi/
+│   ├── README.md
+│   ├── gb_construction/
+│   │   ├── build_sigma5.py
+│   │   ├── build_sigma3.py
+│   │   ├── build_sigma7.py
+│   │   ├── build_sigma9.py
+│   │   └── build_sigma11.py
+│   ├── reference_path/
+│   │   ├── in.natural.lmp
+│   │   ├── run_natural.sh
+│   │   ├── extract_Y.py
+│   │   └── results/
+│   │       ├── Y_natural.csv
+│   │       └── trajectory.dump
+│   ├── alt_paths/
+│   │   ├── umbrella_sampling/
+│   │   │   ├── umbrella_run.py
+│   │   │   ├── wham_analysis.py
+│   │   │   └── results_umbrella/ (5000 dirs)
+│   │   └── chem_steering/
+│   │       ├── steering.py
+│   │       └── results_steering/ (5000 dirs)
+│   ├── Y_analysis/
+│   │   ├── collect_Y.py
+│   │   ├── histogram.py
+│   │   ├── statistics.py
+│   │   └── figures/
+│   │       ├── Figure1a.pdf
+│   │       ├── Figure1b.pdf
+│   │       └── Figure2.pdf
+│   └── tables/
+│       └── tables_1_2.tex
+├── 03_inverse_design/
+│   ├── README.md
+│   ├── gp_surrogate/
+│   │   ├── generate_initial_data.py
+│   │   ├── train_gp.py
+│   │   └── gp_model.pkl
+│   ├── nsga_ii/
+│   │   ├── nsga2_optimize.py
+│   │   ├── objective.py
+│   │   ├── constraint.py
+│   │   └── pareto_front.csv
+│   ├── candidate_evaluation/
+│   │   ├── run_candidate.py
+│   │   ├── compute_gamma.py
+│   │   └── candidates/
+│   │       ├── candidate_*.dat
+│   │       └── gamma_results.csv
+│   └── figures/
+│       └── ED5_pareto.pdf
+├── 04_nanocrystalline/
+│   ├── README.md
+│   ├── build_nanocrystal.py
+│   ├── in.anneal.lmp
+│   ├── run_1000_array.sh
+│   ├── run_CHGNet_50.sh
+│   ├── sensitivity_analysis/
+│   │   ├── parameter_grid.py
+│   │   ├── run_sensitivity.py
+│   │   ├── analyze_sensitivity.py
+│   │   └── results_sensitivity/
+│   │       └── sensitivity_summary.csv
+│   ├── grain_detection/
+│   │   ├── ovito_grain.py
+│   │   ├── ptm_grain.py
+│   │   ├── graph_cluster.py
+│   │   └── detection_utils.py
+│   ├── results_1000MACE/
+│   │   ├── run_*/ (1000 subdirs)
+│   │   │   ├── final.dump
+│   │   │   └── grain_size.txt
+│   │   └── all_sizes.csv
+│   ├── results_50CHGNet/
+│   │   └── all_sizes_chgnet.csv
+│   └── figures/
+│       ├── Figure3a.pdf
+│       ├── Figure3b.png
+│       ├── ED13_violin.pdf
+│       └── ED11_sensitivity.pdf
+├── 05_other_systems/
+│   ├── README.md
+│   ├── NbMoTaW/
+│   │   ├── build_gb.py
+│   │   ├── in.NbMoTaW.lmp
+│   │   ├── run_alt_paths.py
+│   │   └── results/ (ED6)
+│   ├── Cu_Nb/
+│   │   ├── build_interface.py
+│   │   ├── in.CuNb.lmp
+│   │   ├── run_alt_paths.py
+│   │   ├── snapshots/ (ED7 inset)
+│   │   └── results/
+│   └── Cahn_Hilliard/
+│       ├── ch_simulate.py
+│       ├── ch_analysis.py
+│       ├── run_1000_seeds.py
+│       └── results/ (ED8)
+├── 06_figures/
+│   ├── main_figures/
+│   │   ├── Figure1a.eps
+│   │   ├── Figure1b.eps
+│   │   ├── Figure2.eps
+│   │   ├── Figure3a.eps
+│   │   └── Figure3b.eps
+│   ├── extended_data/
+│   │   ├── ED1.eps  ... ED13.eps
+│   └── compilation/
+│       ├── combine_figures.py
+│       └── all_figures.pdf
+├── analysis_scripts/
+│   ├── stats_utils.py
+│   ├── bootstrap.py
+│   ├── effect_size.py
+│   ├── plot_style.py
+│   └── y_integration.py
+├── tests/
+│   ├── test_energies.py
+│   ├── test_y_integral.py
+│   └── test_grain_detection.py
+└── paper/
+    ├── manuscript.tex
+    ├── references.bib
+    ├── figures/ (symlinks to 06_figures)
+    └── supplementary/ (SI tex and pdf)

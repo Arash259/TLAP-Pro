@@ -1,0 +1,4 @@
+# POTCAR file placeholder.
+# For actual calculations, concatenate pseudopotentials for Co, Cr, Ni, Fe, Al, etc.
+# Example using `cat` in Linux or `copy` in Windows:
+#   copy POTCAR_Co + POTCAR_Cr + POTCAR_Ni POTCAR

@@ -1,0 +1,23 @@
+# LAMMPS input for Cu-Nb interface at 600 K
+units           metal
+boundary        p p p
+atom_style      atomic
+
+read_data       Cu_Nb_interface.data
+
+# EAM potential for Cu-Nb
+pair_style      eam/alloy
+pair_coeff      * * ../../00_setup/potentials/eam_cu_nb.lammps Cu Nb
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+fix             1 all nvt temp 600.0 600.0 0.1
+
+# No chemical swapping (immiscible)
+thermo_style    custom step temp pe ke etotal vol
+thermo          1000
+dump            1 all custom 100 trajectory.dump id type x y z
+
+run             5000
+write_data      final.data

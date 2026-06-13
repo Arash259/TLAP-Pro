@@ -1,0 +1,32 @@
+# config_figures.yaml
+# Global styling parameters for all figures (matches manuscript specifications)
+
+figure:
+  font_family: "Arial"
+  tick_labels_pt: 7
+  axis_titles_pt: 9
+  legend_annotation_pt: 8
+  
+  colors:
+    blue: "#1f77b4"
+    red: "#d62728"
+    green: "#2ca02c"
+    grey: "#808080"
+    light_blue: "#add8e6"
+    light_red: "#ffb6c1"
+    light_grey: "#f0f0f0"
+    
+  line_thickness:
+    main_line: 1.2
+    thin_line: 0.5
+    dashed_line: 2.0
+    
+  marker_size:
+    small: 2
+    medium: 4
+    large: 6
+    
+  figure_size:
+    single_width_inch: 3.54   # 90 mm
+    double_width_inch: 7.08   # 180 mm
+    single_height_inch: 2.76  # 70 mm

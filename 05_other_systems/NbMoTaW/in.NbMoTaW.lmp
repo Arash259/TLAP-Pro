@@ -1,0 +1,26 @@
+# LAMMPS input for NbMoTaW grain boundary at 1500 K
+units           metal
+boundary        p p p
+atom_style      atomic
+
+read_data       NbMoTaW_gb.data
+
+# MACE potential for NbMoTaW (hypothetical)
+pair_style      mace
+pair_coeff      * * ../../00_setup/potentials/mace_nbmotaw.model Nb Mo Ta W
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+# NVT at 1500 K
+fix             1 all nvt temp 1500.0 1500.0 0.1
+
+# Semi-grand canonical for alloy composition (only swapping among Nb,Mo,Ta,W)
+fix             gcmc all gcmc 10 100 48231 1500.0 0.0 0.0 species Nb:Mo:Ta:W chem 0.0 0.0 0.0 0.0
+
+thermo_style    custom step temp pe ke etotal vol
+thermo          1000
+dump            1 all custom 100 trajectory.dump id type x y z
+
+run             5000
+write_data      final.data

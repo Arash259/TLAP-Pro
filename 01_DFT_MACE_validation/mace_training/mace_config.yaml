@@ -1,0 +1,23 @@
+# mace_config.yaml – Configuration for MACE training
+
+data:
+  train_file: "../dft/dft_dataset.yaml"
+  valid_file: "../dft/dft_valid.yaml"
+  batch_size: 8
+
+model:
+  r_max: 5.5           # Angstrom
+  num_channels: 32
+  max_ell: 3
+  correlation: 3
+  num_interactions: 2
+
+training:
+  epochs: 200
+  lr: 0.001
+  energy_weight: 100.0   # meV/atom -> eV
+
+active_learning:
+  uncertainty_threshold: 5.0   # meV/atom
+  max_iterations: 10
+  n_configs_per_iter: 200

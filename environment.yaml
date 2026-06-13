@@ -1,0 +1,24 @@
+name: tlap_env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - numpy=1.24.3
+  - scipy=1.10.1
+  - matplotlib=3.7.1
+  - seaborn=0.12.2
+  - pandas=2.0.1
+  - scikit-learn=1.2.2
+  - pymoo=0.6.0
+  - ase=3.22.1
+  - pymatgen=2023.4.23
+  - ovito=3.9.0
+  - pyyaml=6.0
+  - h5py=3.8.0
+  - tqdm=4.65.0
+  - pip
+  - pip:
+    - mace-torch==0.3.1
+    - chgnet==0.3.0
+    - torch==2.0.1

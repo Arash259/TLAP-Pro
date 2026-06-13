@@ -1,0 +1,4 @@
+This is a placeholder for the CHGNet model file.
+Please download the actual model using:
+  python 00_setup/get_potentials.py
+Expected SHA256: (optional)

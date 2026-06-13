@@ -1,0 +1,38 @@
+# LAMMPS input file for unbiased reference path (natural evolution)
+# Σ5 (310)[001] grain boundary, CoCrNi, 800 K, semi-grand canonical MC/MD
+
+units           metal
+boundary        p p p
+atom_style      atomic
+
+# Read structure
+read_data       sigma5_310.data
+
+# Define potential (MACE – requires plugin)
+pair_style      mace
+pair_coeff      * * ../../00_setup/potentials/mace_coCrNi.model Co Cr Ni
+
+# Neighbor list
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+# Fixes for MD: NVT
+fix             1 all nvt temp 800.0 800.0 0.1
+fix             2 all enforce2d   # not needed for 3D; remove if 3D
+
+# Semi-grand canonical Monte Carlo (GCMC) for chemical swaps
+# Chemical potentials: Co=0.0, Cr=-0.02, Ni=0.0 (eV)
+fix             gcmc all gcmc 10 100 48231 800.0 0.0 0.0 species Co:Cr:Ni chem 0.0 -0.02 0.0
+
+# Thermo output
+thermo_style    custom step temp pe ke etotal vol
+thermo          100
+
+# Dump trajectory
+dump            1 all custom 100 trajectory.dump id type x y z
+
+# Run for 5000 MC steps (each MC step includes 50 MD steps of 0.5 fs)
+# The GCMC fix handles the hybrid nature automatically.
+run             5000
+
+write_data      final_reference.data

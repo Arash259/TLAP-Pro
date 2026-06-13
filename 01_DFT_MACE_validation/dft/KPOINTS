@@ -1,0 +1,6 @@
+# K-point mesh for bulk FCC (3.52 Ang lattice constant)
+# Gamma-centered mesh with spacing ~0.13 Ang^-1
+0
+Gamma
+11 11 11
+0 0 0
